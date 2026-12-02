@@ -50,6 +50,27 @@
   ],
   "beats": [
     {
+      "id": "beat-54yukg",
+      "files": {},
+      "genres": [
+        "Boom bap",
+        "Melodic"
+      ],
+      "title": "All I Own",
+      "bpm": 81,
+      "tags": [
+        "Kanye West",
+        "Madlib",
+        "Pharrell Williams"
+      ],
+      "audio": "beats/all-i-own-81-bpm-boombap.mp3",
+      "cover": "covers/square-image.jpg",
+      "date": "2026-12-02",
+      "key": "Bm",
+      "buy": "",
+      "bs": "https://www.beatstars.com/beat/all-i-own-26713568"
+    },
+    {
       "id": "beat-lpwpk5",
       "files": {},
       "genres": [
