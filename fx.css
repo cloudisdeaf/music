@@ -139,7 +139,7 @@ body.fx-rm *,body.fx-rm *::before,body.fx-rm *::after{animation:none!important}
 
 /* Precios de las licencias: bajan desde un precio más caro y aterrizan */
 #ll .price{font-variant-numeric:tabular-nums}
-#ll .price.fx-drop{color:var(--r,#e63a1e);text-decoration:line-through;text-decoration-thickness:.08em;opacity:.8}
-#ll .price.fx-land{animation:fx-land .55s cubic-bezier(.2,1.6,.4,1)}
-@keyframes fx-land{0%{scale:1.32;color:var(--r,#e63a1e)}45%{scale:.94}100%{scale:1}}
+#ll .price.fx-drop{text-decoration:line-through;text-decoration-thickness:.08em}
+#ll .price.fx-land{animation:fx-land .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fx-land{0%{scale:1.28}45%{scale:.95}100%{scale:1}}
 @media(prefers-reduced-motion:reduce){#ll .price.fx-land{animation:none}}

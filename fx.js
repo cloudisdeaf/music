@@ -64,7 +64,7 @@ function count(p){
  // El precio baja desde uno «de tienda» (unas tres veces más) hasta el real, frenando al final, y aterriza con un golpe.
  const m=/^(\D*)(\d+(?:[.,]\d+)?)(\D*)$/.exec(p.textContent);if(!m)return;
  const to=parseFloat(m[2].replace(",",".")),dec=(m[2].split(/[.,]/)[1]||"").length;if(!(to>0))return;
- const from=Math.max(to+10,Math.round(to*3/5)*5),T=1300,t0=performance.now(),sep=m[2].includes(",")?",":".";
+ const from=Math.max(to+10,Math.round(to*3/5)*5),T=800,t0=performance.now(),sep=m[2].includes(",")?",":".";
  p.classList.remove("fx-land");p.classList.add("fx-drop");
  (function st(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3),v=from-(from-to)*e,done=k>=1||(+v.toFixed(dec)<=to);
   if(!done){p.textContent=m[1]+(dec?v.toFixed(dec).replace(".",sep):Math.round(v))+m[3];requestAnimationFrame(st)}
