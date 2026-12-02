@@ -176,6 +176,25 @@ body.fcs .view[data-v=disenar]{height:100vh}
 #qk li small{margin:0}
 #qk li.on{background:var(--y)}
 
+/* Estadísticas */
+.chart{width:100%;height:auto;display:block}
+.chart text{font:11px var(--mo);fill:var(--mu)}
+.lg{display:flex;gap:1rem;flex-wrap:wrap;font-size:13px;color:var(--mu)}.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:.35rem;vertical-align:-1px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font:700 10.5px var(--mo);text-transform:uppercase;letter-spacing:.08em;color:var(--mu);text-align:right;padding:.5rem .5rem;border-bottom:1px solid var(--ink)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:.55rem .5rem;border-bottom:1px solid var(--ln);text-align:right;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td b{font-weight:600}
+.hb{display:grid;gap:.45rem}
+.hb div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .6rem;font-size:14px}
+.hb div span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb div b{font-variant-numeric:tabular-nums}
+.hb .bar{grid-column:1/-1;display:block}
+.card>h3+.hb,.card>.hb+h3{margin-top:.2rem}
+.d-up{color:var(--ok);font-weight:700}.d-dn{color:var(--r);font-weight:700}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.g3>.card{align-content:start;min-width:0;overflow-wrap:anywhere}.g3>.card+.card{margin-top:0}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--pa);padding:.7rem 1.1rem;border-radius:6px;font-weight:600;z-index:90;box-shadow:4px 4px 0 var(--y);max-width:92vw}
 
 @media(max-width:1100px){.bw{grid-template-columns:1fr}#bd{position:fixed;inset:0;top:0;max-height:none;border-radius:0;z-index:60;display:none}#bd.open{display:block}.cols{grid-template-columns:1fr}}
@@ -227,6 +246,7 @@ body.fcs .view[data-v=disenar]{height:100vh}
   <button class="qs" id="qsb" type="button">Buscar o ir a… <kbd>Ctrl K</kbd></button>
   <nav id="nav">
    <a href="#/inicio" data-v="inicio"><span class="ico">⌂</span>Inicio</a>
+   <a href="#/estadisticas" data-v="estadisticas"><span class="ico">↗</span>Estadísticas</a>
    <div class="grp">Catálogo</div>
    <a href="#/beats" data-v="beats"><span class="ico">♪</span>Beats<span class="n" id="nb"></span></a>
    <a href="#/licencias" data-v="licencias"><span class="ico">§</span>Licencias<span class="n" id="nl"></span></a>
@@ -260,6 +280,13 @@ body.fcs .view[data-v=disenar]{height:100vh}
   <!-- INICIO -->
   <section class="view" data-v="inicio">
    <div id="dsh"></div>
+  </section>
+
+  <!-- ESTADÍSTICAS -->
+  <section class="view" data-v="estadisticas" hidden>
+   <div class="sec-h" style="margin-top:0"><div class="tabs" id="stabs" style="margin:0;border:0"><button data-st="web" class="on">Web y tienda</button><button data-st="yt">YouTube</button><button data-st="cfg">Conexiones</button></div>
+    <div class="tb"><select id="srg" aria-label="Periodo"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Último año</option></select><button id="srf">Actualizar</button></div></div>
+   <div id="sbox"></div>
   </section>
 
   <!-- BEATS -->
@@ -415,11 +442,11 @@ async function load(){D=await fetchData();D.theme=Object.assign({paper:"#f4f1e8"
  BASE=JSON.stringify(D);$("#login").hidden=true;$("#ed").hidden=false;$("#pub").hidden=false;if(C.local)$("#pub").textContent="Descargar data.json";draw();design();go(location.hash.replace(/^#\/?/,"")||"inicio")}
 
 /* ---------- Navegación entre secciones ---------- */
-const VIEWS={inicio:"Inicio",beats:"Beats",licencias:"Licencias",disenar:"Editor visual",estructura:"Estructura de la portada",capas:"Capas y elementos",estilo:"Colores y tipografías",paginas:"Páginas, álbum y proyectos",textos:"Textos de la web",traducciones:"Traducciones",ajustes:"Datos y redes",tienda:"Tienda y legal",cuenta:"Cuenta y copias"};
+const VIEWS={inicio:"Inicio",estadisticas:"Estadísticas",beats:"Beats",licencias:"Licencias",disenar:"Editor visual",estructura:"Estructura de la portada",capas:"Capas y elementos",estilo:"Colores y tipografías",paginas:"Páginas, álbum y proyectos",textos:"Textos de la web",traducciones:"Traducciones",ajustes:"Datos y redes",tienda:"Tienda y legal",cuenta:"Cuenta y copias"};
 let VIEW="inicio";
 function go(v){if(!VIEWS[v])v="inicio";VIEW=v;document.querySelectorAll(".view").forEach(s=>s.hidden=s.dataset.v!==v);document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));$("#vt").textContent=VIEWS[v];document.body.classList.remove("navopen");
  if(location.hash!=="#/"+v)history.replaceState(null,"","#/"+v);
- if(v==="disenar")setTimeout(rf0,0);if(v==="inicio")dash();if(v==="capas")lyr();if(v==="traducciones")tl();if(v==="beats")beatsView();if(v==="estilo")swp();scrollTo(0,0)}
+ if(v==="disenar")setTimeout(rf0,0);if(v==="inicio")dash();if(v==="capas")lyr();if(v==="traducciones")tl();if(v==="beats")beatsView();if(v==="estilo")swp();if(v==="estadisticas")stLoad();scrollTo(0,0)}
 addEventListener("hashchange",()=>{if(D)go(location.hash.replace(/^#\/?/,""))});
 $("#mb").onclick=()=>document.body.classList.toggle("navopen");
 document.addEventListener("click",e=>{if(document.body.classList.contains("navopen")&&!e.target.closest("#side,#mb"))document.body.classList.remove("navopen")});
@@ -432,12 +459,12 @@ addEventListener("beforeunload",e=>{if(isDirty()){e.preventDefault();e.returnVal
 /* ---------- Datos, licencias y beats ---------- */
 function draw(){
  const s=(k,l,ph="",help="")=>`<label>${l}<input data-k="${k}" value="${esc(D[k])}" placeholder="${ph}">${help?`<small>${help}</small>`:""}</label>`;
- $("#set").innerHTML=`<div class="g2">`+s("artist","Nombre artístico","","Logo, pie y título de la página")+s("email","Email de contacto (opcional)")+`</div><div class="g2">`+s("instagram","Usuario de Instagram (sin @)")+s("youtube","URL del canal de YouTube")+`</div><div class="g2">`+s("paypal","Usuario o enlace de PayPal.me","p. ej. cloudisdeaf")+`<label>Moneda<select data-k="currency"><option${D.currency==="EUR"?" selected":""}>EUR</option><option${D.currency==="USD"?" selected":""}>USD</option></select></label></div>`;
+ $("#set").innerHTML=`<div class="g2">`+s("artist","Nombre artístico","","Logo, pie y título de la página")+s("email","Email de contacto (opcional)")+`</div><div class="g2">`+s("instagram","Usuario de Instagram (sin @)")+s("youtube","URL del canal de YouTube")+`</div><div class="g2">`+s("tiktok","Usuario de TikTok (sin @)","p. ej. cloudisdeaf","Sale como botón en «Talk to me»")+`</div><div class="g2">`+s("paypal","Usuario o enlace de PayPal.me","p. ej. cloudisdeaf")+s("beatstars","Perfil de BeatStars (opcional)","https://www.beatstars.com/…","Sale como segunda forma de pago en la compra, junto a PayPal")+`</div><div class="g2">`+`<label>Moneda<select data-k="currency"><option${D.currency==="EUR"?" selected":""}>EUR</option><option${D.currency==="USD"?" selected":""}>USD</option></select></label></div>`;
  licView();beatsView();beatEd();genView();cnt();if(VIEW==="inicio")dash()}
 function cnt(){$("#nb").textContent=D.beats.length;$("#nl").textContent=D.licenses.length}
 const n=(k,l,v)=>`<label>${l}<input type="number" data-t="num" data-k="${k}" value="${esc(v)}"></label>`;
 function licView(){const cs=D.currency==="USD"?"$":"€";
- $("#lic").innerHTML=D.licenses.map((l,i)=>`<div class="card lic${l.best?" best":""}"><div class="row2" style="padding-top:0"><span>${l.best?'<i class="tag dk">Destacada</i>':""}<i class="tag">${i+1}.º en la web</i></span><span><button class="ic" data-lm="up" data-i="${i}" ${i?"":"disabled"} aria-label="Subir">↑</button><button class="ic" data-lm="dn" data-i="${i}" ${i<D.licenses.length-1?"":"disabled"} aria-label="Bajar">↓</button></span></div><label>Nombre<input data-k="licenses.${i}.name" value="${esc(l.name)}"></label><label>Precio (${cs})<input type="number" min="0" step="1" data-t="num" data-k="licenses.${i}.price" value="${esc(l.price)}"></label><label>Qué incluye (una línea por punto)<textarea rows="6" data-t="list" data-k="licenses.${i}.features">${esc(l.features.join("\n"))}</textarea></label><label class="row"><input type="checkbox" data-t="chk" data-k="licenses.${i}.best" ${l.best?"checked":""}> Destacar esta licencia</label><div class="tb"><button data-lm="dup" data-i="${i}">Duplicar</button><button class="del" data-lm="del" data-i="${i}">Eliminar</button></div></div>`).join("")||'<div class="card emp"><b>Sin licencias</b>Añade la primera con el botón de arriba.</div>'}
+ $("#lic").innerHTML=D.licenses.map((l,i)=>`<div class="card lic${l.best?" best":""}"><div class="row2" style="padding-top:0"><span>${l.best?'<i class="tag dk">Destacada</i>':""}<i class="tag">${i+1}.º en la web</i></span><span><button class="ic" data-lm="up" data-i="${i}" ${i?"":"disabled"} aria-label="Subir">↑</button><button class="ic" data-lm="dn" data-i="${i}" ${i<D.licenses.length-1?"":"disabled"} aria-label="Bajar">↓</button></span></div><label>Nombre<input data-k="licenses.${i}.name" value="${esc(l.name)}"></label><label>Precio (${cs})<input type="number" min="0" step="1" data-t="num" data-k="licenses.${i}.price" value="${esc(l.price)}"></label><label>Precio en BeatStars (${cs}, opcional)<input type="number" min="0" step="0.01" data-t="num" data-k="licenses.${i}.bs" value="${esc(l.bs||"")}"><small>Lo que cuesta esta licencia en BeatStars. Vacío: la opción sale sin precio.</small></label><label>Qué incluye (una línea por punto)<textarea rows="6" data-t="list" data-k="licenses.${i}.features">${esc(l.features.join("\n"))}</textarea></label><label class="row"><input type="checkbox" data-t="chk" data-k="licenses.${i}.best" ${l.best?"checked":""}> Destacar esta licencia</label><div class="tb"><button data-lm="dup" data-i="${i}">Duplicar</button><button class="del" data-lm="del" data-i="${i}">Eliminar</button></div></div>`).join("")||'<div class="card emp"><b>Sin licencias</b>Añade la primera con el botón de arriba.</div>'}
 $("#lic").addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b)return;const i=+b.dataset.i,L=D.licenses,m=b.dataset.lm;
  if(m==="up"&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];else if(m==="dn"&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];
  else if(m==="dup"){const c=JSON.parse(JSON.stringify(L[i]));c.lid=uid("lic");c.name+=" (copy)";c.best=false;L.splice(i+1,0,c)}
@@ -481,6 +508,7 @@ function beatEd(){const p=$("#bd"),i=D.beats.findIndex(b=>b.id===OPEN);
  <label>Artistas tipo / tags<input data-t="csv" data-k="${k("tags")}" value="${esc((b.tags||[]).join(", "))}"><small>Separados por comas. Salen bajo el título.</small></label>
  <div><span class="lb">Géneros</span><div class="chips">${D.genres.map(g=>`<label class="chip"><input type="checkbox" data-gn="${i}" data-gv="${esc(g)}" ${(b.genres||[]).includes(g)?"checked":""}>${esc(g)}</label>`).join("")}</div></div>
  <div class="aud" data-drop="audio"><span class="lb">Preview MP3 (con tu tag de voz)</span>${b.audio?`<audio controls preload="none" src="${esc(src(b.audio))}"></audio>`:""}<small>${esc(b.audio||"Nada subido. Arrastra un MP3 aquí.")}${F[b.audio]?" · se sube al publicar":""}</small><div class="tb"><label class="up">${b.audio?"Cambiar MP3":"Subir MP3"}<input type="file" accept=".mp3,audio/mpeg" data-bf="audio" hidden></label></div></div>
+ <label>Este beat en BeatStars (opcional)<input data-k="${k("bs")}" value="${esc(b.bs||"")}" placeholder="https://www.beatstars.com/beat/…"><small>Si lo rellenas, «Comprar en BeatStars» lleva a este beat; si no, a tu perfil.</small></label>
  <label>Enlace de compra (opcional)<input data-k="${k("buy")}" value="${esc(b.buy||"")}" placeholder="BeatStars, Payhip…"><small>Si lo rellenas, el botón de compra lleva ahí para la entrega automática.</small></label>
  <label class="row"><input type="checkbox" data-t="chk" data-k="${k("hidden")}" ${b.hidden?"checked":""}> Oculto: borrador que no sale en la tienda</label>
  <details class="sub"><summary>Archivos privados para la entrega automática</summary>${fl(b,i)}</details>
@@ -514,6 +542,69 @@ $("#gen").addEventListener("click",e=>{if(e.target.id==="gnb"){const v=$("#gna")
  const x=e.target.dataset.grm;if(x===undefined)return;const g=D.genres[+x],u=D.beats.filter(b=>(b.genres||[]).includes(g)).length;if(u&&!confirm("«"+g+"» lo usan "+u+" beat(s). ¿Quitarlo también de ellos?"))return;D.genres.splice(+x,1);D.beats.forEach(b=>{b.genres=(b.genres||[]).filter(y=>y!==g)});genView();beatsView();beatEd();rf()});
 $("#gen").addEventListener("keydown",e=>{if(e.target.id==="gna"&&e.key==="Enter")$("#gnb").click()});
 
+/* ---------- Estadísticas ---------- */
+let SD=null,ST="web";
+const SURL=()=>String((D.stats||{}).api||"").replace(/\/+$/,"");
+async function sapi(path,opt={}){const r=await fetch(SURL()+path,{...opt,headers:{Authorization:"Bearer "+(C.token||""),"Content-Type":"application/json"}});const j=await r.json().catch(()=>({}));if(r.status===401)throw new Error(C.local?"En modo prueba no hay token: entra con tu token de GitHub para ver las estadísticas.":"Sin permiso: tu token de GitHub no tiene acceso al repositorio.");if(!r.ok&&!j.error)throw new Error("El servicio respondió "+r.status);return j}
+async function stLoad(force){const b=$("#sbox");if(!SURL()){ST="cfg";stTabs();stCfg();return}
+ if(ST==="cfg"){stCfg();return}
+ if(SD&&!force&&SD._days===+$("#srg").value){stDraw();return}
+ b.innerHTML='<div class="card emp">Cargando estadísticas…</div>';
+ try{SD=await sapi("/api/stats?days="+$("#srg").value);SD._days=+$("#srg").value;stDraw()}catch(e){b.innerHTML=`<div class="card emp"><b>No se han podido cargar</b>${esc(e.message)}</div>`}}
+$("#srg").onchange=()=>stLoad(true);$("#srf").onclick=()=>stLoad(true);
+$("#stabs").onclick=e=>{const t=e.target.dataset.st;if(!t)return;ST=t;stTabs();stLoad()};
+function stTabs(){document.querySelectorAll("#stabs button").forEach(b=>b.classList.toggle("on",b.dataset.st===ST))}
+function stDraw(){if(ST==="cfg")return stCfg();if(!SD)return stLoad();ST==="web"?stWeb():stYt()}
+const fmtN=n=>(+n||0).toLocaleString("es-ES"),pct=(a,b)=>b?Math.round(a/b*1000)/10+" %":"–";
+const daysOf=(a,b)=>{const L=[];let d=new Date(a+"T12:00:00Z");const e=new Date(b+"T12:00:00Z");while(d<=e&&L.length<400){L.push(d.toISOString().slice(0,10));d=new Date(d.getTime()+864e5)}return L};
+const sSum=k=>SD.ev.filter(r=>r.k===k).reduce((a,r)=>a+r.n,0);
+const sBy=k=>{const m={};SD.ev.filter(r=>r.k===k).forEach(r=>m[r.v]=(m[r.v]||0)+r.n);return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const sDay=k=>{const m={};SD.ev.filter(r=>r.k===k).forEach(r=>m[r.day]=(m[r.day]||0)+r.n);return m};
+const bName=id=>{const b=D.beats.find(b=>b.id===id||b.title===id);return b?b.title:id+" (ya no está)"};
+const flag=c=>{if(!/^[A-Z]{2}$/.test(c))return c==="?"?"Desconocido":c;let n=c;try{n=new Intl.DisplayNames(["es"],{type:"region"}).of(c)}catch(_){}return String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)))+" "+n};
+const tile=(k,v,s="",go="")=>`<div class="tile"${go?` data-go="${go}"`:""}><span class="k">${k}</span><span class="v">${v}</span><span class="s">${s}</span></div>`;
+const hb=(L,lab=x=>x,n=8)=>{const mx=Math.max(1,...L.map(x=>x[1]));return L.length?`<div class="hb">${L.slice(0,n).map(([k,v])=>`<div><span>${esc(lab(k))}</span><b>${fmtN(v)}</b><span class="bar"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span></div>`).join("")}</div>`:'<p class="mu">Sin datos todavía.</p>'};
+function chart(days,S,h=220){const W=800,pl=40,pr=10,pt=12,pb=26,iw=W-pl-pr,ih=h-pt-pb,mx=Math.max(1,...S.flatMap(s=>days.map(d=>s.m[d]||0))),st=mx<=5?1:Math.pow(10,Math.floor(Math.log10(mx)))/2,top=Math.ceil(mx/st)*st,x=i=>pl+iw*(i+.5)/days.length,y=v=>pt+ih-ih*v/top,bw=Math.max(2,iw/days.length*.62);
+ let g="";(top<4?[0,1]:[0,.5,1]).forEach(f=>{const v=Math.round(top*f),yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#ddd6c4"/><text x="${pl-7}" y="${yy+4}" text-anchor="end">${fmtN(v)}</text>`});
+ [0,Math.floor((days.length-1)/2),days.length-1].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>g+=`<text x="${x(i)}" y="${h-7}" text-anchor="middle">${days[i].slice(8)}/${days[i].slice(5,7)}</text>`);
+ S.forEach(s=>{if(s.t==="bar")days.forEach((d,i)=>{const v=s.m[d]||0;g+=`<rect x="${x(i)-bw/2}" y="${v?y(v):pt+ih-1}" width="${bw}" height="${v?pt+ih-y(v):1}" fill="${v?s.c:"#e5dfcf"}" rx="1.5"><title>${d}: ${fmtN(v)} ${s.n}</title></rect>`});
+  else{g+=`<polyline points="${days.map((d,i)=>x(i)+","+y(s.m[d]||0)).join(" ")}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;if(days.length<=60)days.forEach((d,i)=>{g+=`<circle cx="${x(i)}" cy="${y(s.m[d]||0)}" r="3.2" fill="${s.c}"><title>${d}: ${fmtN(s.m[d]||0)} ${s.n}</title></circle>`})}});
+ return`<svg class="chart" viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(S.map(s=>s.n).join(" y "))} por día">${g}</svg><div class="lg">${S.map(s=>`<span><i style="background:${s.c}"></i>${esc(s.n)}</span>`).join("")}</div>`}
+function stWeb(){const v=sSum("visit"),pv=sSum("pv"),pl=sSum("play"),bu=sSum("buy"),pa=sSum("pay"),days=daysOf(SD.since,SD.today),B={};
+ const row=k=>B[k]=B[k]||{p:0,b:0,y:0};sBy("play").forEach(([k,n])=>row(k).p=n);sBy("buy").forEach(([k,n])=>row(k).b=n);sBy("pay").forEach(([k,n])=>row(k.split("|")[0]).y+=n);
+ const R=Object.entries(B).sort((a,b)=>b[1].p-a[1].p||b[1].b-a[1].b),PN={home:"Portada",beats:"All beats",album:"Álbum",projects:"Proyectos",legal:"Legal",thanks:"Pedido / descargas"},lic={};
+ sBy("pay").forEach(([k,n])=>{const l=k.split("|")[1]||"?";lic[l]=(lic[l]||0)+n});const LN=id=>{const l=D.licenses.find(l=>l.lid===id);return l?l.name:"Otra"};
+ $("#sbox").innerHTML=(v+pv+pl?"":`<div class="card" style="margin-bottom:1rem;border-color:var(--ink);background:#fff6c2"><b>Aún no hay datos en este periodo.</b><span class="mu">El contador empieza a sumar en cuanto la web publicada lo tiene activo. Prueba a abrir la web en el móvil y vuelve aquí.</span></div>`)+
+ `<div class="tiles">${tile("Visitas",fmtN(v),"llegadas a la web")}${tile("Páginas vistas",fmtN(pv),v?(pv/v).toFixed(1)+" por visita":"")}${tile("Escuchas",fmtN(pl),"previews reproducidas","beats")}${tile("Abren compra",fmtN(bu),pct(bu,v)+" de las visitas")}${tile("Clic en pagar",fmtN(pa),pct(pa,bu)+" de los que abren compra")}</div>
+ <div class="card" style="margin-top:1rem"><h3>Día a día</h3>${chart(days,[{n:"visitas",c:"#0d0d0d",t:"bar",m:sDay("visit")},{n:"escuchas",c:"#e63a1e",t:"line",m:sDay("play")}])}</div>
+ <div class="sec-h"><h2>Beats</h2><span class="mu">Qué se escucha y qué se intenta comprar</span></div>
+ <div class="card" style="overflow:auto">${R.length?`<table class="tbl"><thead><tr><th>Beat</th><th>Escuchas</th><th>Abren compra</th><th>Clic en pagar</th><th>Escucha → compra</th></tr></thead><tbody>${R.map(([k,o])=>`<tr><td><b>${esc(bName(k))}</b></td><td>${fmtN(o.p)}</td><td>${fmtN(o.b)}</td><td>${fmtN(o.y)}</td><td>${pct(o.b,o.p)}</td></tr>`).join("")}</tbody></table>`:'<p class="mu">Todavía nadie ha escuchado ningún beat en este periodo.</p>'}</div>
+ <div class="g3" style="margin-top:1rem"><div class="card"><h3>De dónde llegan</h3>${hb(sBy("ref"),r=>r==="directo"?"Directo o sin origen":r)}</div><div class="card"><h3>Países</h3>${hb(sBy("country"),flag)}</div><div class="card"><h3>Dispositivo</h3>${hb(sBy("dev"))}<h3>Páginas</h3>${hb(sBy("pv"),p=>PN[p]||p)}</div><div class="card"><h3>Enlaces que abren</h3>${hb(sBy("out"))}<h3>Licencia al pagar</h3>${hb(Object.entries(lic).sort((a,b)=>b[1]-a[1]),LN)}</div></div>
+ <p class="mu" style="margin-top:1rem">Recuento anónimo, sin cookies ni datos personales, desde el ${SD.since}. Lo que haces en el editor visual no cuenta. Truco: si compartes un enlace con <code>?utm_source=instagram</code> al final, sus visitas salen con ese nombre en «De dónde llegan».</p>`}
+function stYt(){const Y=SD.yt,b=$("#sbox");
+ if(!Y.connected){b.innerHTML=`<div class="card emp"><b>YouTube sin conectar</b>Pega tu clave de la API de YouTube en Conexiones y el panel empieza a guardar tus cifras cada día.<br><br><button class="pri" data-st2="cfg">Conectar YouTube</button></div>`;return}
+ if(!Y.day){b.innerHTML=`<div class="card emp"><b>Todavía no hay ninguna foto del canal</b>Se toma una cada mañana. Puedes hacer la primera ahora.<br><br><button class="pri" id="ytr2">Tomar la foto ahora</button></div>`;return}
+ const Cn=Y.canal,last=Cn[Cn.length-1]||{},first=Cn[0]||{},dS=(last.subs||0)-(first.subs||0),dV=(last.views||0)-(first.views||0),base={},nv={},sub={};Y.base.forEach(r=>base[r.id]=r.views);
+ Cn.forEach((r,i)=>{sub[r.day]=r.subs;if(i)nv[r.day]=Math.max(0,r.views-Cn[i-1].views)});
+ const days=daysOf(SD.since,SD.today),sh=Y.vids.filter(v=>v.short).length,tv=Y.vids.reduce((a,v)=>a+v.views,0),dlt=d=>Cn.length>1?`<span class="${d>=0?"d-up":"d-dn"}">${d>=0?"+":""}${fmtN(d)}</span> en el periodo`:"evolución a partir de mañana";
+ b.innerHTML=`<div class="tiles">${tile("Suscriptores",fmtN(last.subs),dlt(dS))}${tile("Visualizaciones del canal",fmtN(last.views),dlt(dV))}${tile("Vídeos",fmtN(Y.vids.length),sh+" Shorts · "+(Y.vids.length-sh)+" vídeos")}${tile("Media por vídeo",fmtN(Y.vids.length?Math.round(tv/Y.vids.length):0),"visualizaciones")}</div>
+ ${Cn.length>1?`<div class="g3" style="margin-top:1rem"><div class="card"><h3>Visualizaciones nuevas por día</h3>${chart(days,[{n:"visualizaciones",c:"#0d0d0d",t:"bar",m:nv}],200)}</div><div class="card"><h3>Suscriptores</h3>${chart(days.filter(d=>sub[d]!==undefined),[{n:"suscriptores",c:"#e63a1e",t:"line",m:sub}],200)}</div></div>`:`<div class="card" style="margin-top:1rem"><p class="mu">Las gráficas de evolución aparecen a partir de la segunda foto: se toma una cada mañana a las 6:15.</p></div>`}
+ <div class="sec-h"><h2>Vídeos y Shorts</h2><span class="mu">Ordenados por visualizaciones</span></div>
+ <div class="card" style="overflow:auto"><table class="tbl"><thead><tr><th>Título</th><th>Tipo</th><th>Publicado</th><th>Vistas</th><th>Me gusta</th><th>Comentarios</th><th>En el periodo</th></tr></thead><tbody>${Y.vids.map(v=>`<tr><td><a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><b>${esc(v.title)}</b></a></td><td><i class="tag${v.short?" dk":""}">${v.short?"Short":"Vídeo"}</i></td><td>${esc(String(v.published||"").slice(0,10))}</td><td>${fmtN(v.views)}</td><td>${fmtN(v.likes)}</td><td>${fmtN(v.comments)}</td><td>${base[v.id]!==undefined?`<span class="d-up">+${fmtN(v.views-base[v.id])}</span>`:"–"}</td></tr>`).join("")}</tbody></table></div>
+ <div class="tb" style="margin-top:1rem"><span class="mu">Última foto: ${esc(Y.day)}. Se guarda una nueva cada mañana.</span><button id="ytr2">Actualizar ahora</button></div>`}
+async function stCfg(){const S=D.stats||(D.stats={api:""});
+ $("#sbox").innerHTML=`<div class="g3"><div class="card"><h3>Contador de la web</h3><p class="mu">Cuenta visitas, páginas, escuchas y clics de compra en tu tienda. Es anónimo: sin cookies, sin guardar nada en el navegador del visitante y sin datos personales.</p><label>Dirección del servicio de estadísticas<input data-k="stats.api" value="${esc(S.api||"")}" placeholder="https://….workers.dev"></label><div class="tb"><button id="sth">Probar</button><span class="mu" id="sthr"></span></div><small>Se guarda en la web al publicar. Si la dejas vacía, la tienda deja de contar.</small></div>
+ <div class="card"><h3>YouTube <span class="mu" id="ytst" style="font:400 13px Inter"></span></h3><p class="mu">Tu canal: <a href="${esc(D.youtube||"#")}" target="_blank" rel="noopener">${esc(String(D.youtube||"sin enlace").replace(/^https?:\/\/(www\.)?/,""))}</a>. Cada mañana se guarda una foto de suscriptores y vistas de cada vídeo y Short, para ver cómo evolucionan.</p>
+ <details class="sub"><summary>Cómo conseguir la clave (2 minutos, una sola vez)</summary><ol style="padding-left:1.2rem;margin:.2rem 0"><li>Entra en <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> y crea un proyecto (por ejemplo «cloudisdeaf»).</li><li>«APIs y servicios» → «Biblioteca»: busca <b>YouTube Data API v3</b> y pulsa Habilitar.</li><li>«Credenciales» → «Crear credenciales» → «Clave de API». Cópiala.</li><li>Recomendado: «Editar clave» → «Restricciones de API» → solo YouTube Data API v3. Guarda.</li></ol></details>
+ <label>Clave de la API de YouTube<input id="ytk" type="password" autocomplete="off" placeholder="AIza…"></label><div class="tb"><button class="pri" id="yts">Guardar y conectar</button><button id="ytr">Actualizar ahora</button></div><span class="mu" id="ytm"></span><small>La clave se guarda solo en tu servicio de estadísticas, nunca en la web pública.</small></div>
+ <div class="card"><h3>Otras redes</h3><p class="mu"><b>Instagram</b> se puede conectar más adelante: necesita una cuenta profesional vinculada a una página de Facebook y una app de Meta. <b>TikTok, BeatStars y Spotify</b> no dan acceso abierto a estadísticas.</p></div></div>`;
+ if(SURL())fetch(SURL()+"/api/health").then(r=>r.json()).then(j=>{$("#ytst").textContent=j.yt?"· conectado":"· sin conectar"}).catch(()=>{})}
+$("#sbox").addEventListener("click",async e=>{const t=e.target;
+ if(t.dataset.st2){ST=t.dataset.st2;stTabs();stDraw();return}
+ if(t.id==="sth"){const o=$("#sthr");if(!/^https:\/\//.test(SURL())){o.textContent="Escribe una dirección https.";return}o.textContent="Probando…";try{const j=await (await fetch(SURL()+"/api/health")).json();o.textContent=j.ok?"Funciona.":"Responde, pero algo falla."}catch(_){o.textContent="No responde."}}
+ if(t.id==="yts"){const k=$("#ytk").value.trim(),o=$("#ytm");if(!k){o.textContent="Pega primero la clave.";return}t.disabled=true;o.textContent="Conectando y tomando la primera foto…";try{const j=await sapi("/api/config",{method:"POST",body:JSON.stringify({ytKey:k})});$("#ytk").value="";o.textContent=j.ok?`Conectado: ${fmtN(j.subs)} suscriptores, ${j.videos} vídeos.`:"No funcionó: "+j.error;if(j.ok){SD=null;$("#ytst").textContent="· conectado"}}catch(x){o.textContent=x.message}t.disabled=false}
+ if(t.id==="ytr"||t.id==="ytr2"){t.disabled=true;const o=$("#ytm");if(o)o.textContent="Actualizando…";try{const j=await sapi("/api/yt/refresh",{method:"POST"});if(o)o.textContent=j.ok?"Foto guardada.":"Error: "+j.error;else if(!j.ok)toast("Error: "+j.error);if(j.ok){SD=null;if(t.id==="ytr2")stLoad(true)}}catch(x){toast(x.message)}t.disabled=false}});
+
 /* ---------- Inicio ---------- */
 function dash(){if(!D)return;const vis=D.beats.filter(b=>!b.hidden),hid=D.beats.length-vis.length,pr=D.licenses.map(l=>+l.price||0),cs=D.currency==="USD"?"$":"€",pub=["album","projects"].filter(k=>D[k]&&D[k].on).length,its=refs().length;
  const T=[];D.beats.forEach(b=>{const x=inc(b);if(x.length)T.push([0,`«${esc(b.title)}»: ${x.join(", ").toLowerCase()}`,"beat:"+b.id])});
@@ -522,10 +613,11 @@ function dash(){if(!D)return;const vis=D.beats.filter(b=>!b.hidden),hid=D.beats.
  if(!D.licenses.length)T.push([0,"No hay licencias a la venta","licencias"]);
  const tri=trStats();tri.filter(t=>t.miss).forEach(t=>T.push([1,`Traducción ${t.n}: faltan ${t.miss} textos`,"traducciones:"+t.l]));
  $("#dsh").innerHTML=`<div class="tiles"><a class="tile" href="#/beats"><span class="k">Beats en la tienda</span><span class="v">${vis.length}</span><span class="s">${hid?hid+" oculto"+(hid>1?"s":"")+" · ":""}${D.genres.length} géneros</span></a><a class="tile" href="#/licencias"><span class="k">Licencias</span><span class="v">${D.licenses.length}</span><span class="s">${pr.length?"desde "+Math.min(...pr)+" "+cs+" hasta "+Math.max(...pr)+" "+cs:"ninguna"}</span></a><a class="tile" href="#/paginas"><span class="k">Páginas públicas</span><span class="v">${2+pub}</span><span class="s">Inicio, Beats${D.album.on?", Álbum":""}${D.projects.on?", Proyectos":""}</span></a><a class="tile" href="#/capas"><span class="k">Elementos de diseño</span><span class="v">${its}</span><span class="s">${Object.keys(D.canvases).length} lienzo(s) libres</span></a></div>
- <div class="sec-h"><h2>Accesos rápidos</h2></div><div class="qa"><button class="pri" data-go="newbeat">+ Añadir beat</button><button data-go="disenar">Abrir el editor visual</button><button data-go="paginas">Cambiar el álbum de la semana</button><button data-go="licencias">Revisar precios</button><a class="btn" href="./" target="_blank" rel="noopener">Ver la web ↗</a></div>
+ <div id="dst"></div><div class="sec-h"><h2>Accesos rápidos</h2></div><div class="qa"><button class="pri" data-go="newbeat">+ Añadir beat</button><button data-go="disenar">Abrir el editor visual</button><button data-go="paginas">Cambiar el álbum de la semana</button><button data-go="licencias">Revisar precios</button><a class="btn" href="./" target="_blank" rel="noopener">Ver la web ↗</a></div>
  <div class="cols" style="margin-top:1.4rem"><div><div class="sec-h"><h2>Pendiente</h2><span class="mu">${T.filter(t=>!t[0]).length} por resolver</span></div><div class="card todo">${T.length?T.map(t=>`<a href="#" data-go="${esc(t[2])}"><span class="dot${t[0]?" i":""}"></span><span>${t[1]}</span></a>`).join(""):'<a href="#" data-go="beats"><span class="dot ok"></span><span>Todo en orden. Buen momento para subir un beat.</span></a>'}</div></div>
  <div><div class="sec-h"><h2>Últimos beats</h2><a href="#/beats" class="mu">Ver todos</a></div><div class="blist">${D.beats.slice(0,5).map(b=>`<div class="brow" data-go="beat:${esc(b.id)}" style="grid-template-columns:46px minmax(0,1fr) auto"><span class="th" style="${b.cover?`background-image:url('${esc(src(b.cover)).replace(/'/g,"%27")}')`:""}"></span><span class="bt"><b>${esc(b.title)}</b><small>${esc(b.bpm)} BPM${b.date?" · "+esc(b.date):""}</small></span><span class="flags">${b.hidden?'<i class="tag">Oculto</i>':'<i class="tag">En la tienda</i>'}</span></div>`).join("")||'<div class="emp">Aún no hay beats.</div>'}</div>
- <div class="sec-h"><h2>Traducciones</h2></div><div class="card">${tri.length?tri.map(t=>`<div><div class="row2" style="border:0;padding:0 0 .3rem"><span>${t.n}</span><span class="mu">${t.pc}%</span></div><div class="bar"><i style="width:${t.pc}%"></i></div></div>`).join(""):'<p class="mu">Se calcula cuando carga la vista previa.</p>'}</div></div></div>`}
+ <div class="sec-h"><h2>Traducciones</h2></div><div class="card">${tri.length?tri.map(t=>`<div><div class="row2" style="border:0;padding:0 0 .3rem"><span>${t.n}</span><span class="mu">${t.pc}%</span></div><div class="bar"><i style="width:${t.pc}%"></i></div></div>`).join(""):'<p class="mu">Se calcula cuando carga la vista previa.</p>'}</div></div></div>`;dstat()}
+function dstat(){const el=$("#dst");if(!el||!SURL()||!C.token)return;sapi("/api/stats?days=7").then(S=>{const s=k=>S.ev.filter(r=>r.k===k).reduce((a,r)=>a+r.n,0),c=S.yt.canal,l=c[c.length-1],f=c[0];el.innerHTML=`<div class="sec-h"><h2>Últimos 7 días</h2><a href="#/estadisticas" class="mu">Ver estadísticas</a></div><div class="tiles">${tile("Visitas a la web",fmtN(s("visit")),"","estadisticas")}${tile("Escuchas",fmtN(s("play")),"previews reproducidas","estadisticas")}${tile("Abren compra",fmtN(s("buy")),fmtN(s("pay"))+" clics en pagar","estadisticas")}${l?tile("Suscriptores YouTube",fmtN(l.subs),c.length>1?(l.subs-f.subs>=0?"+":"")+fmtN(l.subs-f.subs)+" esta semana":"","estadisticas"):""}</div>`}).catch(()=>{})}
 function trStats(){if(!W||!W.I18N)return[];const S=strs(),L=[["es","Español"],["ca","Català"],["fr","Français"],["de","Deutsch"],["ja","日本語"]];return L.map(([l,nm])=>{const I=D.i18n[l]||{},B=W.I18N[l]||{},m=S.filter(s=>!I[s]&&!B[s]).length;return{l,n:nm,miss:m,pc:S.length?Math.round((S.length-m)/S.length*100):100}})}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(!g)return;e.preventDefault();const v=g.dataset.go;
  if(v==="newbeat")newBeat();else if(v.indexOf("beat:")===0){go("beats");openBeat(v.slice(5))}else if(v.indexOf("traducciones:")===0){$("#tl").value=v.split(":")[1];$("#tlf").value="miss";go("traducciones");$("#pl").value=$("#tl").value;rf0()}else go(v)});
@@ -541,7 +633,7 @@ const defHero=d=>{const L=[],b=d.banner?1:0;if(b)L.push({t:"img",src:d.banner,x:
  L.push({t:"text",s:d.artist||"CloudIsDeaf",x:4,y:b?46:14,w:92,fs:b?9:11,f:"Archivo Black",sh:1,r:0},{t:"text",s:d.tagline||"Type beats made for late nights.",x:4,y:b?72:62,w:55,fs:2.1,f:"Space Mono",hl:1,r:0},{t:"text",s:"hear the beats",x:4,y:b?85:80,w:20,fs:1.9,f:"Space Mono",btn:1,link:"#beats",r:0});
  if(!b&&!(d.stickers||[]).length)L.push({t:"text",s:"★",x:84,y:4,w:12,fs:11,f:"Archivo Black",c:"#e63a1e",an:"s",r:0},{t:"text",s:"ADVISORY\nheavy 808s inside",x:70,y:72,w:22,fs:1.6,f:"Space Mono",hl:1,r:-4});
  return{ar:"16/7",arm:"4/5",items:L}};
-const mig=d=>{if(!d.canvases||!d.layout){const H=d.hero||defHero(d);if(d.hero&&(d.banner||(d.stickers||[]).length))H.items=[...defHero({banner:d.banner,stickers:d.stickers}).items.filter(i=>i.t==="img"),...H.items];const c=i=>({x:i.x,y:i.y,w:i.w,fs:i.fs,r:i.r||0});d.canvases={hero:{name:"Top banner",ar:{d:H.ar||"16/7",m:H.arm||"4/5"},bg:{c:"",img:"",pat:"none"},items:H.items.map(i=>({...i,d:c(i),m:c(i)}))}};d.layout=["hero","beats","licenses","payments","free","faq","contact"]}delete d.hero;d.over=d.over||{};d.licenses=Array.isArray(d.licenses)?d.licenses:[];d.beats=Array.isArray(d.beats)?d.beats:[];d.shop=d.shop||{api:""};d.licenses.forEach(l=>{l.lid=l.lid||uid("lic");l.features=Array.isArray(l.features)?l.features:[]});d.beats.forEach(b=>{b.id=b.id||uid("beat");b.files=b.files||{};b.genres=b.genres||[];b.tags=b.tags||[]});d.i18n=d.i18n||{};d.legal=d.legal||{who:"",email:""};d.album=d.album||{on:false,week:"",title:"",artist:"",year:"",cover:"",note:"",links:{}};d.album.links=d.album.links||{};d.projects=d.projects||{on:false,items:[]};d.genres=d.genres||["Trap","R&B","Crank","Jerk","Melodic","Drill","Rage"];d.layout=d.layout.filter(k=>BN[k]||d.canvases[k])};
+const mig=d=>{if(!d.canvases||!d.layout){const H=d.hero||defHero(d);if(d.hero&&(d.banner||(d.stickers||[]).length))H.items=[...defHero({banner:d.banner,stickers:d.stickers}).items.filter(i=>i.t==="img"),...H.items];const c=i=>({x:i.x,y:i.y,w:i.w,fs:i.fs,r:i.r||0});d.canvases={hero:{name:"Top banner",ar:{d:H.ar||"16/7",m:H.arm||"4/5"},bg:{c:"",img:"",pat:"none"},items:H.items.map(i=>({...i,d:c(i),m:c(i)}))}};d.layout=["hero","beats","licenses","payments","free","faq","contact"]}delete d.hero;d.over=d.over||{};d.licenses=Array.isArray(d.licenses)?d.licenses:[];d.beats=Array.isArray(d.beats)?d.beats:[];d.shop=d.shop||{api:""};d.stats=d.stats||{api:""};d.licenses.forEach(l=>{l.lid=l.lid||uid("lic");l.features=Array.isArray(l.features)?l.features:[]});d.beats.forEach(b=>{b.id=b.id||uid("beat");b.files=b.files||{};b.genres=b.genres||[];b.tags=b.tags||[]});d.i18n=d.i18n||{};d.legal=d.legal||{who:"",email:""};d.album=d.album||{on:false,week:"",title:"",artist:"",year:"",cover:"",note:"",links:{}};d.album.links=d.album.links||{};d.projects=d.projects||{on:false,items:[]};d.genres=d.genres||["Trap","R&B","Crank","Jerk","Melodic","Drill","Rage"];d.layout=d.layout.filter(k=>BN[k]||d.canvases[k])};
 const B=()=>D&&D.canvases[cur];
 const items=(b,o)=>o==="c"?(D.canvases[b]||{items:[]}).items:(D.over[b]=D.over[b]||[]);
 const it0=()=>sel&&items(sel.b,sel.o)[sel.i];
@@ -623,7 +715,7 @@ $("#pn").addEventListener("click",e=>{const a=e.target.dataset.a,i=it0();if(!a||
  rf0();pn()});
 const nw=o=>{const id=ctrEl(T)?T:"page",oo=D.canvases[id]?"c":"o",C=ctrEl(id);let x=30,y=20;
  if(C&&W&&C.getBoundingClientRect().width>0){const r=C.getBoundingClientRect();x=Math.max(0,Math.min(85,(W.innerWidth/2-r.left)/r.width*100-8));y=Math.max(-10,Math.min(100,(W.innerHeight/2-r.top)/r.height*100-4))}
- const g={x:+x.toFixed(1),y:+y.toFixed(1)};if(oo==="o"&&id==="page"&&view==="d")o.hm=1;o.d={...o.d,...g};o.m={...o.m,...g};const L=items(id,oo);L.push(o);sel={o:oo,b:id,i:L.length-1};T=id;$("#tgt").value=id;rf0();pn()};
+ const g={x:+x.toFixed(1),y:+y.toFixed(1)};if(oo==="o"&&id==="page"&&view==="d")o.hm=1;o.d={...o.d,...g};o.m={...o.m,...g};sa(id,oo,o[view]);const L=items(id,oo);L.push(o);sel={o:oo,b:id,i:L.length-1};T=id;$("#tgt").value=id;rf0();pn()};
 $("#adt").onclick=()=>nw({t:"text",s:"New text",f:D.theme.bd,z:0,d:{w:40,fs:4,r:0},m:{w:60,fs:6,r:0}});
 $("#adk").onclick=()=>nw({t:"text",s:"NEW\nSTICKER!",st:"stk",bg:"#ffd400",c:D.theme.ink,f:"Anton",sub:"Prod. "+(D.artist||"")+"|© "+new Date().getFullYear()+" "+(D.artist||""),ic:"bolt",z:3,d:{w:30,fs:4.6,r:-3},m:{w:86,fs:11,r:-2}});$("#adw").onclick=()=>nw({t:"text",s:"Title line\nSecond line",st:"dlg",f:D.theme.bd,z:5,d:{w:30,fs:1.1,r:0},m:{w:88,fs:3.7,r:0}});$("#adb").onclick=()=>nw({t:"text",s:"",st:"burst",c:D.theme.acc,f:D.theme.bd,z:0,d:{w:25,fs:2,r:0},m:{w:60,fs:4,r:0}});$("#adr").onclick=()=>nw({t:"text",s:"New text",st:"ransom",f:D.theme.bd,z:3,d:{w:40,fs:4,r:-2},m:{w:80,fs:8,r:-2}});$("#ads").onclick=()=>nw({t:"text",s:"New text",st:"scrap",tp:1,f:"Special Elite",z:3,d:{w:22,fs:1.2,r:-3},m:{w:80,fs:4,r:-3}});
 $("#adi").onchange=e=>{const f=e.target.files[0];if(!f)return;nw({t:"img",src:addFile(f),sh:1,z:1,d:{w:20,r:0},m:{w:35,r:0}});e.target.value=""};
@@ -667,10 +759,13 @@ function key(e){const typing=/INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
  if((e.ctrlKey||e.metaKey)&&D){const k=e.key.toLowerCase();if(k==="s"){e.preventDefault();$("#pub").click();return}if(k==="k"){e.preventDefault();qk();return}if(!typing){if(k==="z"&&!e.shiftKey){e.preventDefault();undo();return}if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();redo();return}}}
  if(VIEW!=="disenar"||!sel||!D||typing)return;const i=it0();if(!i)return;const g=i[view]=i[view]||{...i.d},st=e.shiftKey?2:.5;
  if(e.key==="Delete"||e.key==="Backspace"){if(view==="m")i.hm=1;else if(confirm("¿Borrar este elemento de toda la página? Para solo ocultarlo, usa las casillas de Capas y elementos.")){items(sel.b,sel.o).splice(sel.i,1);sel=null}}
- else if(e.key.indexOf("Arrow")===0){e.preventDefault();if(e.key==="ArrowLeft")g.x=+(g.x-st).toFixed(1);if(e.key==="ArrowRight")g.x=+(g.x+st).toFixed(1);if(e.key==="ArrowUp")g.y=+(g.y-st).toFixed(1);if(e.key==="ArrowDown")g.y=+(g.y+st).toFixed(1)}
+ else if(e.key.indexOf("Arrow")===0){e.preventDefault();if(e.key==="ArrowLeft")g.x=+(g.x-st).toFixed(1);if(e.key==="ArrowRight")g.x=+(g.x+st).toFixed(1);if(e.key==="ArrowUp")g.y=+(g.y-st).toFixed(1);if(e.key==="ArrowDown")g.y=+(g.y+st).toFixed(1);sa(sel.b,sel.o,g)}
  else if(e.key==="Escape"){sel=null;decor()}
  else return;rf0();pn()}
 document.addEventListener("keydown",key);
+/* Ancla de los stickers de «Página entera» a su sección (ver anc() en index.html) */
+const sa=(b,o,g)=>{if(o!=="o"||b!=="page"||!g||!W||!W.ancOf)return;const q=W.ancOf(+g.y||0);if(q){g.a=q.a;g.ay=q.ay}};
+const saAll=()=>{if(!W||!W.ancOf||!D||!D.over||!D.over.page)return;D.over.page.forEach(i=>{const g=view==="m"?i.m:i.d;if(g&&!g.a)sa("page","o",g)})};
 const ap=(el,g)=>{for(const[k,v]of[["x",g.x+"%"],["y",g.y+"%"],["w",g.w+"%"],["r",g.r||0]])el.style.setProperty("--"+view+k,v)};
 function snp(x,y,el,C){const s=+$("#snap").value;if(!s)return[x,y,0,0];const w=el.offsetWidth/C.offsetWidth*100,h=el.offsetHeight/C.offsetHeight*100;x=Math.round(x/s)*s;y=Math.round(y/s)*s;let a=0,b=0;
  if(Math.abs(x+w/2-50)<=1.2){x=50-w/2;a=1}if(Math.abs(y+h/2-50)<=1.2){y=50-h/2;b=1}return[x,y,a,b]}
@@ -686,9 +781,9 @@ function pd(e){if(e.button>0)return;const hd=e.target.closest(".hd,.rh"),el=e.ta
   else{let a=Math.atan2(ev.clientY-cy,ev.clientX-cx)*180/Math.PI+90;g.r=ev.shiftKey?Math.round(a/15)*15:Math.round(a)}
   ap(el,g);C.querySelectorAll(".gd").forEach(x=>x.remove());
   if(va)C.insertAdjacentHTML("beforeend",'<div class="gd" style="left:50%;top:0;bottom:0;width:2px"></div>');if(ha)C.insertAdjacentHTML("beforeend",'<div class="gd" style="top:50%;left:0;right:0;height:2px"></div>');ro(g)},
-  up=()=>{W.removeEventListener("pointermove",mv);W.removeEventListener("pointerup",up);rf0();pn()};
+  up=()=>{W.removeEventListener("pointermove",mv);W.removeEventListener("pointerup",up);if(mode==="m")sa(b,o,g);rf0();pn()};
  W.addEventListener("pointermove",mv);W.addEventListener("pointerup",up)}
-$("#fr").addEventListener("load",()=>{W=$("#fr").contentWindow;if(!W||!W.render)return;W.document.addEventListener("pointerdown",pd,true);W.document.addEventListener("keydown",key);rf0();tl();if(VIEW==="inicio")dash()});
+$("#fr").addEventListener("load",()=>{W=$("#fr").contentWindow;if(!W||!W.render)return;W.document.addEventListener("pointerdown",pd,true);W.document.addEventListener("keydown",key);rf0();saAll();tl();if(VIEW==="inicio")dash()});
 
 /* ---------- Acceso, publicación y copias ---------- */
 $("#go").onclick=async()=>{C={repo:$("#repo").value.trim(),branch:$("#br").value.trim()||"main",token:$("#tk").value.trim()};if(!C.repo||!C.token){$("#lst").textContent="Rellena el repositorio y el token.";return}

@@ -77,6 +77,7 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog h3{margin:0 0 .3rem;font:400 1.6rem var(--hd)}
 .opt{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;border:3px solid var(--ink);padding:.7rem .9rem;margin:.7rem 0;cursor:pointer}
 .opt:has(input:checked){background:var(--acc)}.opt small{display:block}.opt em{font:400 1.2rem var(--hd);font-style:normal}
+.pmh{margin-top:1rem;font-weight:700}.pmb{display:inline-block;font:700 .62rem/1 var(--mo);font-style:normal;text-transform:uppercase;letter-spacing:.06em;background:var(--ink);color:var(--acc);padding:.25rem .4rem;margin-left:.35rem;vertical-align:.15em}
 .x{float:right;background:none;border:0;font-size:1.8rem;cursor:pointer;line-height:1}
 dialog .btn{display:block;width:100%;margin-top:.7rem}
 #rcp{margin-top:.9rem;padding-top:.8rem;border-top:2px dashed var(--ink)}#rcp p{margin:0 0 .6rem}
@@ -150,7 +151,7 @@ body.r-thanks #p-thanks{display:block}
 #p-thanks input{font:inherit;border:3px solid var(--ink);padding:.5rem;width:100%;margin:.3rem 0 .8rem;background:#fff;color:var(--ink)}#p-thanks label{display:block}
 @media(max-width:700px){.nav nav{gap:.6rem}.nav .w{height:auto;flex-wrap:wrap;padding:.35rem 0;gap:.2rem .6rem}.nr{width:100%;justify-content:space-between}.nav nav a{font-size:.85rem}.lg{max-width:7rem}}
 </style>
-<link rel="stylesheet" href="fx.css?v=3">
+<link rel="stylesheet" href="fx.css?v=4">
 <link rel="stylesheet" href="fx2.css?v=3">
 </head>
 <body class="r-home">
@@ -160,7 +161,7 @@ body.r-thanks #p-thanks{display:block}
 <main id="mn"><h1 class="vh ar"></h1>
 <section class="sp" id="p-beats"><div class="w"><h2 data-tx="all-beats-title">all beats</h2><div class="fl" id="gf"></div><div class="win"><div class="wt"><span>all-beats.exe</span><i><b></b><b></b></i></div><div class="wb" id="bl2"></div></div></div></section>
 <section class="sp" id="p-album"><div class="w"><h2 data-tx="album-title">album of the week</h2><div id="al"></div></div></section>
-<section class="sp" id="p-legal"><div class="w"><h2 data-tx="legal-title">legal</h2><div class="win"><div class="wt"><span>legal.txt</span><i><b></b><b></b></i></div><div class="wb"><h3 data-tx="legal-notice-h">Legal notice</h3><p data-tx="legal-notice-p">This website is operated by: {who}. Contact: {email}.</p><h3 data-tx="privacy-h">Privacy and cookies</h3><p data-tx="privacy-p">This website does not use cookies for tracking, advertising or analytics, and it does not collect personal data through forms. Your language choice is saved only in your own browser so the site can remember it. The site is hosted on GitHub Pages, which may process technical data such as your IP address when you visit. When you buy, the payment is processed by PayPal under its own privacy policy. I receive your name, PayPal email and the order details, and use them only to deliver your purchase, send you your files by email and keep my sales records. Delivery relies on service providers for the order system, private file storage and email. Messages and external links (Instagram, YouTube and music platforms) are handled by those services under their own privacy policies. You can ask to access, correct or delete your data at {email}.</p><h3 data-tx="terms-h">Terms of sale</h3><p data-tx="terms-p">Beats are sold as digital files under the license you choose. Files are delivered by secure download link and by email after the payment is confirmed, normally automatically. If that fails, I send the files manually as soon as possible and within 12 hours. By paying, you ask me to start delivery right away and accept that, once delivery has started, you lose the right of withdrawal for digital content. Your license is sent in writing with the files. Free use applies only to non-profit projects with credit.</p></div></div></div></section>
+<section class="sp" id="p-legal"><div class="w"><h2 data-tx="legal-title">legal</h2><div class="win"><div class="wt"><span>legal.txt</span><i><b></b><b></b></i></div><div class="wb"><h3 data-tx="legal-notice-h">Legal notice</h3><p data-tx="legal-notice-p">This website is operated by: {who}. Contact: {email}.</p><h3 data-tx="privacy-h">Privacy and cookies</h3><p data-tx="privacy-p">This website does not use cookies for tracking, advertising or analytics, and it does not collect personal data through forms. Your language choice is saved only in your own browser so the site can remember it. The site is hosted on GitHub Pages, which may process technical data such as your IP address when you visit. When you buy, the payment is processed by PayPal under its own privacy policy. I receive your name, PayPal email and the order details, and use them only to deliver your purchase, send you your files by email and keep my sales records. Delivery relies on service providers for the order system, private file storage and email. Messages and external links (Instagram, YouTube and music platforms) are handled by those services under their own privacy policies. You can ask to access, correct or delete your data at {email}.</p><p data-tx="stats-p">To know which beats people like, the site counts visits, plays and purchase clicks anonymously: no cookies, nothing stored on your device and no personal data. Only daily totals are kept (page, beat, country and type of device).</p><h3 data-tx="terms-h">Terms of sale</h3><p data-tx="terms-p">Beats are sold as digital files under the license you choose. Files are delivered by secure download link and by email after the payment is confirmed, normally automatically. If that fails, I send the files manually as soon as possible and within 24 hours. By paying, you ask me to start delivery right away and accept that, once delivery has started, you lose the right of withdrawal for digital content. Your license is sent in writing with the files. Free use applies only to non-profit projects with credit.</p><p data-tx="terms-bs">If you buy on BeatStars instead, the purchase, payment, download and license are handled by BeatStars under its own terms.</p></div></div></div></section>
 <section class="sp" id="p-thanks"><div class="w"><h2 data-tx="thanks-title">thank you</h2><div class="win"><div class="wt"><span>order.txt</span><i><b></b><b></b></i></div><div class="wb"><div id="th"></div><h3 data-tx="my-downloads-h" style="margin-top:1.5rem">my downloads</h3><label><span data-tx="order-number">Order number</span><input id="rfo" autocomplete="off" maxlength="30"></label><label><span data-tx="paypal-email">PayPal email</span><input id="rfe" type="email" autocomplete="email" maxlength="120"></label><button class="btn" id="rfb" data-tx="get-my-links">Get my links</button></div></div></div></section>
 <section class="sp" id="p-projects"><div class="w"><h2 data-tx="projects-title">projects</h2><div id="pj"></div></div></section>
 
@@ -172,7 +173,7 @@ body.r-thanks #p-thanks{display:block}
 <section id="payments" data-blk="payments"><div class="w"><h2 data-tx="how-to-pay">how to pay</h2><div class="win rv"><div class="wt"><span>checkout.txt</span><i><b></b><b></b></i></div><div class="wb"><div class="steps">
 <div><h3 data-tx="choose">Choose</h3><p data-tx="hit-the-price-button-on-a-beat">Hit the price button on a beat and pick your license.</p></div>
 <div><h3 data-tx="pay">Pay</h3><p data-tx="pay-on-paypal-the-money-goes-s">Pay on PayPal. The money goes straight to me.</p></div>
-<div><h3 data-tx="get-files">Get files</h3><p data-tx="send-me-the-receipt-i-reply-wi">Right after payment you get your clean files and written license by secure link and email. If anything fails, I send them manually within 12 hours.</p></div></div></div></div></div></section>
+<div><h3 data-tx="get-files">Get files</h3><p data-tx="send-me-the-receipt-i-reply-wi">Right after payment you get your clean files and written license by secure link and email. If anything fails, I send them manually within 24 hours.</p></div></div></div></div></div></section>
 
 <section data-blk="free"><div class="w"><h2 data-tx="free-use">free use</h2><div class="win rv"><div class="wb"><p style="margin:0" data-tx="non-profit-only-beats-marked-f">Non-profit only. Beats marked [FREE] on YouTube can be used in non-monetized projects such as SoundCloud or demos, with credit: (Prod. CloudIsDeaf). To release on streaming platforms or monetize, you need a license.</p></div></div></div></section>
 
@@ -194,10 +195,11 @@ body.r-thanks #p-thanks{display:block}
 <button class="btn sm" id="bb" data-tx="buy">Buy</button></div></div>
 
 <dialog id="buy"><button class="x" aria-label="Close" onclick="this.closest('dialog').close()">&times;</button>
-<h3 id="bn"></h3><div data-tx="choose-a-license">Choose a license</div><div id="bo"></div><p class="meta" data-tx="checkout-note" style="margin:.8rem 0">By paying you accept the terms of sale and ask me to start delivering the digital files right away.</p><a class="meta" href="#/legal" data-tx="terms-link" onclick="this.closest('dialog').close()">Terms of sale</a>
+<h3 id="bn"></h3><div data-tx="choose-a-license">Choose a license</div><div id="bo"></div><div id="pmw"><div class="pmh" data-tx="pay-how">How do you want to pay?</div><div id="pmo"></div></div><p class="meta" data-tx="checkout-note" style="margin:.8rem 0">By paying you accept the terms of sale and ask me to start delivering the digital files right away.</p><a class="meta" href="#/legal" data-tx="terms-link" onclick="this.closest('dialog').close()">Terms of sale</a>
 <a class="btn" id="pp" target="_blank" rel="noopener" data-tx="pay-with-paypal">Pay with PayPal</a>
+<a class="btn" id="pb" target="_blank" rel="noopener" style="display:none" data-tx="buy-on-beatstars">Buy on BeatStars</a>
 <button type="button" class="btn gh" id="rc" aria-expanded="false" aria-controls="rcp" data-tx="send-receipt">I already paid: send the receipt</button>
-<div id="rcp" hidden><p class="meta" data-tx="receipt-how">After paying on PayPal, send me the receipt with this message. I send your clean files and written license within 12 hours.</p>
+<div id="rcp" hidden><p class="meta" data-tx="receipt-how">After paying on PayPal, send me the receipt with this message. I send your clean files and written license within 24 hours.</p>
 <textarea id="rcm" rows="3" readonly aria-label="Message"></textarea>
 <div class="rcl"><button type="button" class="btn sm" id="rcc" data-tx="copy-message">Copy message</button><a class="btn sm gh" id="rci" target="_blank" rel="noopener">Instagram</a><a class="btn sm gh" id="rcg" target="_blank" rel="noopener">Gmail</a><a class="btn sm gh" id="rce" data-tx="email-app">Email app</a></div>
 <p class="meta" id="rca"></p></div></dialog>
@@ -206,17 +208,17 @@ body.r-thanks #p-thanks{display:block}
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // textos del comprobante de pago (se pueden sobrescribir en «Translations» del panel)
-(function(){const K=["I already paid: send the receipt","After paying on PayPal, send me the receipt with this message. I send your clean files and written license within 12 hours.",'Hi, I paid for "{b}" ({l} license, {p}). Here is my PayPal receipt.',"Copy message","Copied!","Email app","Send me the PayPal receipt with the «I already paid» button and I send your clean files and written license within 12 hours."],
- V={es:["Ya he pagado: enviar comprobante","Cuando pagues en PayPal, mándame el comprobante con este mensaje. Te envío los archivos limpios y la licencia por escrito en menos de 12 horas.","Hola, he pagado «{b}» (licencia {l}, {p}). Te adjunto el comprobante de PayPal.","Copiar mensaje","¡Copiado!","App de correo","Mándame el comprobante de PayPal con el botón «Ya he pagado» y te envío los archivos limpios y la licencia por escrito en menos de 12 horas."],
- ca:["Ja he pagat: enviar comprovant","Quan paguis a PayPal, envia'm el comprovant amb aquest missatge. T'envio els arxius nets i la llicència per escrit en menys de 12 hores.","Hola, he pagat «{b}» (llicència {l}, {p}). T'adjunto el comprovant de PayPal.","Copiar missatge","Copiat!","App de correu","Envia'm el comprovant de PayPal amb el botó «Ja he pagat» i t'envio els arxius nets i la llicència per escrit en menys de 12 hores."],
- fr:["J'ai payé : envoyer le reçu","Après avoir payé sur PayPal, envoie-moi le reçu avec ce message. Je t'envoie les fichiers propres et la licence écrite en moins de 12 heures.","Salut, j'ai payé « {b} » (licence {l}, {p}). Voici mon reçu PayPal.","Copier le message","Copié !","Appli mail","Envoie-moi le reçu PayPal avec le bouton « J'ai payé » et je t'envoie les fichiers propres et la licence écrite en moins de 12 heures."],
- de:["Bezahlt: Beleg senden","Schick mir nach der Zahlung bei PayPal den Beleg mit dieser Nachricht. Du bekommst die sauberen Dateien und die schriftliche Lizenz innerhalb von 12 Stunden.","Hi, ich habe „{b}“ bezahlt (Lizenz {l}, {p}). Hier ist mein PayPal-Beleg.","Nachricht kopieren","Kopiert!","Mail-App","Schick mir den PayPal-Beleg über den Button „Bezahlt“ und du bekommst die sauberen Dateien und die schriftliche Lizenz innerhalb von 12 Stunden."],
- ja:["支払い済み：領収書を送る","PayPalでお支払い後、このメッセージと一緒に領収書を送ってください。12時間以内にタグなしファイルと書面のライセンスをお送りします。","こんにちは。「{b}」（{l}ライセンス、{p}）を支払いました。PayPalの領収書を送ります。","メッセージをコピー","コピーしました","メールアプリ","「支払い済み」ボタンからPayPalの領収書を送ってください。12時間以内にタグなしファイルと書面のライセンスをお送りします。"]};
+(function(){const K=["I already paid: send the receipt","After paying on PayPal, send me the receipt with this message. I send your clean files and written license within 24 hours.",'Hi, I paid for "{b}" ({l} license, {p}). Here is my PayPal receipt.',"Copy message","Copied!","Email app","Send me the PayPal receipt with the «I already paid» button and I send your clean files and written license within 24 hours."],
+ V={es:["Ya he pagado: enviar comprobante","Cuando pagues en PayPal, mándame el comprobante con este mensaje. Te envío los archivos limpios y la licencia por escrito en menos de 24 horas.","Hola, he pagado «{b}» (licencia {l}, {p}). Te adjunto el comprobante de PayPal.","Copiar mensaje","¡Copiado!","App de correo","Mándame el comprobante de PayPal con el botón «Ya he pagado» y te envío los archivos limpios y la licencia por escrito en menos de 24 horas."],
+ ca:["Ja he pagat: enviar comprovant","Quan paguis a PayPal, envia'm el comprovant amb aquest missatge. T'envio els arxius nets i la llicència per escrit en menys de 24 hores.","Hola, he pagat «{b}» (llicència {l}, {p}). T'adjunto el comprovant de PayPal.","Copiar missatge","Copiat!","App de correu","Envia'm el comprovant de PayPal amb el botó «Ja he pagat» i t'envio els arxius nets i la llicència per escrit en menys de 24 hores."],
+ fr:["J'ai payé : envoyer le reçu","Après avoir payé sur PayPal, envoie-moi le reçu avec ce message. Je t'envoie les fichiers propres et la licence écrite en moins de 24 heures.","Salut, j'ai payé « {b} » (licence {l}, {p}). Voici mon reçu PayPal.","Copier le message","Copié !","Appli mail","Envoie-moi le reçu PayPal avec le bouton « J'ai payé » et je t'envoie les fichiers propres et la licence écrite en moins de 24 heures."],
+ de:["Bezahlt: Beleg senden","Schick mir nach der Zahlung bei PayPal den Beleg mit dieser Nachricht. Du bekommst die sauberen Dateien und die schriftliche Lizenz innerhalb von 24 Stunden.","Hi, ich habe „{b}“ bezahlt (Lizenz {l}, {p}). Hier ist mein PayPal-Beleg.","Nachricht kopieren","Kopiert!","Mail-App","Schick mir den PayPal-Beleg über den Button „Bezahlt“ und du bekommst die sauberen Dateien und die schriftliche Lizenz innerhalb von 24 Stunden."],
+ ja:["支払い済み：領収書を送る","PayPalでお支払い後、このメッセージと一緒に領収書を送ってください。24時間以内にタグなしファイルと書面のライセンスをお送りします。","こんにちは。「{b}」（{l}ライセンス、{p}）を支払いました。PayPalの領収書を送ります。","メッセージをコピー","コピーしました","メールアプリ","「支払い済み」ボタンからPayPalの領収書を送ってください。24時間以内にタグなしファイルと書面のライセンスをお送りします。"]};
  const I=window.I18N=window.I18N||{};for(const l in V){I[l]=I[l]||{};K.forEach((k,n)=>{if(!I[l][k])I[l][k]=V[l][n]})}})();
-const MANUAL_STEP="Send me the PayPal receipt with the «I already paid» button and I send your clean files and written license within 12 hours.";
+const MANUAL_STEP="Send me the PayPal receipt with the «I already paid» button and I send your clean files and written license within 24 hours.";
 const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
 const num=(v,f)=>Number.isFinite(+v)&&v!==""&&v!==null?+v:f;
-const geo=g=>({x:num(g&&g.x,0),y:num(g&&g.y,0),w:Math.max(1,num(g&&g.w,20)),fs:num(g&&g.fs,4),r:num(g&&g.r,0)});
+const geo=g=>{const o={x:num(g&&g.x,0),y:num(g&&g.y,0),w:Math.max(1,num(g&&g.w,20)),fs:num(g&&g.fs,4),r:num(g&&g.r,0)};if(g&&typeof g.a==="string"&&/^[\w-]{1,40}$/.test(g.a)&&isFinite(g.ay)){o.a=g.a;o.ay=+g.ay}return o};
 function su(u){u=String(u==null?"":u).trim();return/^(https?:\/\/|mailto:|#|\/|\.\/|[a-z0-9_\-]+\/)/i.test(u)?u:"#"}
 function si(u){u=String(u==null?"":u).trim();return(/^(blob:|data:image\/)/i.test(u)?u:su(u)).replace(/'/g,"%27")}
 function sane(d){d=d&&typeof d==="object"?d:{};if(!Array.isArray(d.layout))delete d.layout;if(!d.canvases||typeof d.canvases!=="object")delete d.canvases;
@@ -261,8 +263,17 @@ function route(){if(!D)return;const h=location.hash,m=/^#\/(beats|album|projects
  if(r==="home"&&h.length>1&&h.indexOf("#/")!==0){const t=document.getElementById(h.slice(1));if(t)setTimeout(()=>t.scrollIntoView(),0)}else if(!ED)scrollTo(0,0);fixPg()}
 addEventListener("hashchange",route);
 const ED=window.name==="ed"||/[?&]edit/.test(location.search);
+/* Estadisticas anonimas: sin cookies, sin guardar nada en el navegador y sin datos personales. Solo suma contadores. */
+const SQ=[];let LR="",LB="";const SAPI=()=>String((D&&D.stats&&D.stats.api)||"").replace(/\/+$/,"");
+function trk(k,v,r){try{if(ED||!/^https:\/\//.test(SAPI())||(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]trk/.test(location.search)))return;const e={k,v:String(v||"").slice(0,80)};if(r)e.r=r;SQ.push(e);clearTimeout(trk.t);trk.t=setTimeout(sfl,1200)}catch(_){}}
+function sfl(){if(!SQ.length||!SAPI())return;const b=JSON.stringify({e:SQ.splice(0,12)});try{if(!navigator.sendBeacon(SAPI()+"/e",new Blob([b],{type:"text/plain"})))fetch(SAPI()+"/e",{method:"POST",body:b,keepalive:true,mode:"no-cors"})}catch(_){}}
+addEventListener("pagehide",sfl);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sfl()});
+function tpv(){const m=/^#\/(beats|album|projects|legal|thanks|downloads)/.exec(location.hash),r=m?m[1]:"home";if(r!==LR){LR=r;trk("pv",r)}}
+function tvisit(){try{const n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload")return}catch(_){}let ref="";try{const x=new URL(document.referrer).hostname;if(x===location.hostname)return;ref=x.replace(/^(www|m|l|lm)\./,"")}catch(_){}const q=new URLSearchParams(location.search).get("utm_source");trk("visit",q||"web",q||ref)}
+document.addEventListener("click",e=>{const a=e.target.closest("a[target=_blank]");if(!a||ED)return;if(a.id==="pp"){const l=D.licenses[+($("input[name=lic]:checked")||{value:0}).value];trk("pay",LB+"|"+(l?l.lid:""))}else{try{trk("out",new URL(a.href).hostname.replace(/^www\./,""))}catch(_){}}},true);
+addEventListener("hashchange",tpv);
 if(ED){document.body.classList.add("ed");document.addEventListener("click",e=>{e.preventDefault();e.stopPropagation()},true)}
-else fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{render(d);returned()}).catch(()=>{$("#bl").innerHTML='<p class="empty">Could not load the page data. Please reload in a moment.</p>'});
+else fetch("data.json?v="+Date.now()).then(r=>r.json()).then(d=>{render(d);returned();tvisit();tpv()}).catch(()=>{$("#bl").innerHTML='<p class="empty">Could not load the page data. Please reload in a moment.</p>'});
 try{LG=localStorage.getItem("lg")||""}catch(_){LG=""}
 if(!LANGS.some(x=>x[0]===LG))LG=(navigator.languages||[navigator.language||"en"]).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS.some(y=>y[0]===x))||"en";
 if(ED)LG="en";window.setLang=setLang;
@@ -273,7 +284,7 @@ async function checkout(bid,lid){const pp=$("#pp");pp.textContent=tr("Redirectin
  catch(e){pp.textContent=tr("Pay with PayPal");pp.style.pointerEvents="";alert(tr("Something went wrong. Please try again or contact me."))}}
 $("#pp").addEventListener("click",e=>{const p=e.currentTarget;if(p.dataset.bid){e.preventDefault();checkout(p.dataset.bid,p.dataset.lid)}});
 function showRes(j){const t=$("#th");
- if(j.status==="paid"){const L=Array.isArray(j.links)?j.links:[];t.innerHTML=(L.length?`<p>${esc(tr("Payment confirmed. Your files are ready:"))}</p><div class="links">${L.map(x=>`<a class="btn" href="${esc(su(x.url))}" rel="noopener" download>${esc(tr("Download"))}: ${esc(x.name)}</a>`).join("")}</div>${j.emailed?`<p>${esc(tr("A copy of these links was also sent to your email."))}</p>`:""}<p class="meta">${esc(tr("The links expire after 48 hours. You can get new ones any time with your order number and PayPal email."))}</p>`:`<p>${esc(tr("Payment received. Your files will arrive by email within 12 hours."))}</p>`)+(j.orderID?`<p class="meta">#${esc(j.orderID)}</p>`:"")}
+ if(j.status==="paid"){const L=Array.isArray(j.links)?j.links:[];t.innerHTML=(L.length?`<p>${esc(tr("Payment confirmed. Your files are ready:"))}</p><div class="links">${L.map(x=>`<a class="btn" href="${esc(su(x.url))}" rel="noopener" download>${esc(tr("Download"))}: ${esc(x.name)}</a>`).join("")}</div>${j.emailed?`<p>${esc(tr("A copy of these links was also sent to your email."))}</p>`:""}<p class="meta">${esc(tr("The links expire after 48 hours. You can get new ones any time with your order number and PayPal email."))}</p>`:`<p>${esc(tr("Payment received. Your files will arrive by email within 24 hours."))}</p>`)+(j.orderID?`<p class="meta">#${esc(j.orderID)}</p>`:"")}
  else if(j.status==="pending")t.innerHTML=`<p>${esc(tr("Your payment is pending. I will send your files as soon as it clears."))}</p>`;
  else if(j.status==="nomatch")t.innerHTML=`<p>${esc(tr("No match found. Check the data or contact me."))}</p>`;
  else t.innerHTML=`<p>${esc(tr("Something went wrong. Please try again or contact me."))}</p>`}
@@ -303,14 +314,14 @@ function render0(d){d=sane(d);D=d;S=d.currency==="USD"?"$":"€";const t=d.theme
  $("#bl").innerHTML=d.beats.length?d.beats.slice(0,5).map((b,i)=>bh(b,i)).join(""):'<p class="empty">'+tr("New beats are on the way.")+'</p>';$("#more").style.display=d.beats.length?"":"none";
  gf();pgB();alr(d);pjr(d);nav();lgs();$("#fd").style.display=API()?"":"none";route();
  $("#ll").innerHTML=d.licenses.map(l=>`<div class="lic${l.best?" best":""}"><h3>${esc(tr(l.name))}</h3><div class="price">${S}${esc(l.price)}</div><ul>${l.features.map(f=>"<li>"+esc(tr(f))+"</li>").join("")}</ul></div>`).join("");
- $("#lk").innerHTML=`<a class="btn" href="https://ig.me/m/${esc(d.instagram)}" target="_blank" rel="noopener">${tr("DM on Instagram")}</a>`+(d.youtube?`<a class="btn gh" href="${esc(su(d.youtube))}" target="_blank" rel="noopener">YouTube</a>`:"")+(d.email?`<a class="btn gh" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`:"")+`<a class="btn gh" href="https://instagram.com/${esc(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>`;
+ $("#lk").innerHTML=`<a class="btn" href="https://ig.me/m/${esc(d.instagram)}" target="_blank" rel="noopener">${tr("DM on Instagram")}</a>`+(bsU({})?`<a class="btn gh" href="${esc(bsU({}))}" target="_blank" rel="noopener">BeatStars</a>`:"")+(d.youtube?`<a class="btn gh" href="${esc(su(d.youtube))}" target="_blank" rel="noopener">YouTube</a>`:"")+(tkU()?`<a class="btn gh" href="${esc(tkU())}" target="_blank" rel="noopener">TikTok</a>`:"")+(d.email?`<a class="btn gh" href="mailto:${esc(d.email)}">${esc(d.email)}</a>`:"")+`<a class="btn gh" href="https://instagram.com/${esc(d.instagram)}" target="_blank" rel="noopener">@${esc(d.instagram)}</a>`;
  const rvs=document.querySelectorAll(".rv:not(.in)");if(d.anim!==false&&!ED&&"IntersectionObserver"in window){const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target)}}),{threshold:.12});rvs.forEach(e=>o.observe(e))}else rvs.forEach(e=>e.classList.add("in"));
  fixPg();requestAnimationFrame(fixPg);
  try{if(window.fxInit)window.fxInit(d)}catch(e){console.warn("fx",e)}
 }
 function play(i){const b=D.beats[i];
  if(cur===i){A.paused?A.play():A.pause();return}
- cur=i;A.src=b.audio;A.play().catch(()=>{$("#tm").textContent=tr("Preview file not found")});
+ cur=i;trk("play",b.id||b.title);A.src=b.audio;A.play().catch(()=>{$("#tm").textContent=tr("Preview file not found")});
  $("#bt").textContent=b.title+" · "+b.bpm+" BPM";document.body.classList.add("bar-on")}
 function mark(on){document.querySelectorAll(".beat,#bar").forEach(e=>e.classList.remove("on"));
  if(on){document.querySelectorAll('.beat[data-row="'+cur+'"]').forEach(r=>r.classList.add("on"));$("#bar").classList.add("on")}}
@@ -321,33 +332,54 @@ $("#bp").onclick=()=>cur>-1&&play(cur);
 $("#bb").onclick=()=>cur>-1&&openBuy(cur);
 const lh=e=>{const p=e.target.closest("[data-p]"),b=e.target.closest("[data-b]");if(p)play(+p.dataset.p);if(b)openBuy(+b.dataset.b)};$("#bl").onclick=lh;$("#bl2").onclick=lh;
 const ppu=()=>String(D.paypal||"").trim().replace(/^https?:\/\/(www\.)?paypal\.(me|com\/paypalme)\//i,"").replace(/^@/,"").replace(/[\/?#].*$/,"");
-function openBuy(i){const b=D.beats[i];
+function openBuy(i){const b=D.beats[i];LB=b.id||b.title;trk("buy",LB);
  if(b.buy){window.open(su(b.buy),"_blank","noopener");return}
  $("#bn").textContent=b.title;
  $("#bo").innerHTML=D.licenses.map((l,k)=>`<label class="opt"><input type="radio" name="lic" value="${k}" ${k?"":"checked"}><span><b>${esc(tr(l.name))}</b><small>${esc(l.features.slice(0,2).map(tr).join(", "))}</small></span><em>${S}${esc(l.price)}</em></label>`).join("");
- const upd=()=>{const k=+($("input[name=lic]:checked")||{value:0}).value,l=D.licenses[k],pp=$("#pp"),u=ppu();
-  if(API()&&b.id&&l.lid){pp.href="#";pp.dataset.bid=b.id;pp.dataset.lid=l.lid;pp.style.display=""}else{delete pp.dataset.bid;if(u){pp.href=`https://www.paypal.com/paypalme/${encodeURIComponent(u)}/${l.price}${D.currency||"EUR"}`;pp.style.display=""}else pp.style.display="none"}
-  // comprobante: solo hace falta cuando la entrega no es automática (sin API de tienda)
+ // Dos formas de pago: PayPal directo (mejor precio) o BeatStars (descarga inmediata, algo más caro por sus comisiones)
+ const bsu=bsU(b),pv=()=>bsu&&($("input[name=pay]:checked")||{}).value==="bs"?"bs":"pp";
+ $("#pmw").style.display=bsu?"":"none";
+ $("#pmo").innerHTML=`<label class="opt"><input type="radio" name="pay" value="pp" checked><span><b>PayPal <i class="pmb">${esc(tr("Best price"))}</i></b><small id="pmn"></small></span><em id="pmp"></em></label>`
+  +`<label class="opt"><input type="radio" name="pay" value="bs"><span><b>BeatStars</b><small>${esc(tr("Instant download on BeatStars. It costs a bit more because of the platform fees."))}</small></span><em id="pmq"></em></label>`;
+ const upd=()=>{const k=+($("input[name=lic]:checked")||{value:0}).value,l=D.licenses[k],pp=$("#pp"),pb=$("#pb"),u=ppu(),auto=!!(API()&&b.id&&l.lid),bp=+l.bs>0?+l.bs:0;
+  $("#pmn").textContent=tr(auto?"Pay me directly. Your files and written license arrive right after payment.":"Pay me directly. I send your clean files and written license by email in less than 24 hours.");
+  $("#pmp").textContent=S+l.price;$("#pmq").textContent=bp?S+bp:"";
+  const bs=pv()==="bs";
+  if(auto){pp.href="#";pp.dataset.bid=b.id;pp.dataset.lid=l.lid;pp.style.display=bs?"none":""}else{delete pp.dataset.bid;if(u){pp.href=`https://www.paypal.com/paypalme/${encodeURIComponent(u)}/${l.price}${D.currency||"EUR"}`;pp.style.display=bs?"none":""}else pp.style.display="none"}
+  if(bs){pb.href=bsu;pb.style.display=""}else{pb.removeAttribute("href");pb.style.display="none"}
+  // comprobante: solo hace falta cuando la entrega no es automática (sin API de tienda) y se paga por PayPal
   const msg=tr(RCM).replace("{b}",b.title).replace("{l}",tr(l.name)).replace("{p}",S+l.price),sub=b.title+" - "+tr(l.name),em=String(D.email||"").trim(),ig=String(D.instagram||"").trim().replace(/^@/,"");
-  $("#rc").style.display=API()&&b.id&&l.lid?"none":"";$("#rcm").value=msg;$("#rcc").textContent=tr("Copy message");
+  $("#rc").style.display=auto||bs?"none":"";if(bs){$("#rcp").hidden=true;$("#rc").setAttribute("aria-expanded","false")}$("#rcm").value=msg;$("#rcc").textContent=tr("Copy message");
   const sh=(s,u)=>{const a=$(s);if(u){a.href=u;a.style.display=""}else{a.removeAttribute("href");a.style.display="none"}};
   sh("#rci",ig?"https://ig.me/m/"+encodeURIComponent(ig):"");
   sh("#rcg",em?"https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(em)+"&su="+encodeURIComponent(sub)+"&body="+encodeURIComponent(msg):"");
   sh("#rce",em?"mailto:"+em+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(msg):"");
   $("#rca").textContent=em};
  $("#rcp").hidden=true;$("#rc").setAttribute("aria-expanded","false");
- $("#bo").onchange=upd;upd();$("#buy").showModal()}
+ $("#bo").onchange=upd;$("#pmo").onchange=upd;upd();$("#buy").showModal()}
+// TikTok: acepta el usuario (con o sin @) o el enlace completo
+function tkU(){const v=String(D.tiktok||"").trim();if(!v)return"";if(/^https:\/\/(www\.)?tiktok\.com\//i.test(v))return v;const u=v.replace(/^@/,"");return/^[\w.]{2,24}$/.test(u)?"https://www.tiktok.com/@"+u:""}
+// Enlace de BeatStars del beat (o el del perfil). Solo se aceptan enlaces https de beatstars.com.
+function bsU(b){const u=su((b&&b.bs)||D.beatstars||"");return/^https:\/\/(www\.)?beatstars\.com\//i.test(u)?u:""}
 const RCM='Hi, I paid for "{b}" ({l} license, {p}). Here is my PayPal receipt.';
 $("#rc").onclick=()=>{const p=$("#rcp"),o=p.hidden;p.hidden=!o;$("#rc").setAttribute("aria-expanded",String(o));if(o)p.scrollIntoView({block:"nearest"})};
 $("#rcc").onclick=async()=>{const t=$("#rcm"),b=$("#rcc");let ok=false;
  try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{t.focus();t.select();ok=document.execCommand("copy")}catch(_){}}
  b.textContent=ok?tr("Copied!"):tr("Copy message");if(!ok){t.focus();t.select()}};
-function fixPg(){const pg=$("#pg");if(pg)pg.style.setProperty("--pgh",$("#mn").offsetHeight+"px")}
+/* Stickers de «Página entera»: cada uno va anclado a su sección (a = sección, ay = altura dentro de ella, de 0 a 1).
+   Así no se descolocan al cambiar de idioma o de ancho de pantalla, que cambian la altura de los textos.
+   Los que aún no tienen ancla siguen usando su % de la página entera. El panel guarda el ancla al soltarlos. */
+const pgB2=()=>{const mn=$("#mn");return[...mn.children].filter(c=>c.id!=="pg"&&(c.dataset.blk||c.id)&&c.offsetHeight>0).map(c=>({id:c.dataset.blk||c.id,top:c.offsetParent===mn?c.offsetTop:c.offsetTop-mn.offsetTop,h:c.offsetHeight}))};
+function ancOf(y){const H=($("#pg")||{}).offsetHeight||$("#mn").offsetHeight,B=pgB2();if(!H||!B.length)return null;const py=y/100*H;let c=B[0];for(const b of B)if(b.top<=py)c=b;return{a:c.id,ay:+((py-c.top)/c.h).toFixed(4)}}
+function anc(){const P=D&&D.over&&D.over.page;if(!P)return;const v=innerWidth<=700?"m":"d",B=new Map(pgB2().map(b=>[b.id,b]));
+ document.querySelectorAll('#pg .it.ov[data-b="page"]').forEach(el=>{const i=P[+el.dataset.i],g=i&&(v==="m"?(i.m||i.d):i.d),b=g&&g.a&&B.get(g.a);if(b&&isFinite(g.ay))el.style.setProperty("--"+v+"y",Math.round(b.top+g.ay*b.h)+"px")})}
+window.ancOf=ancOf;
+function fixPg(){const pg=$("#pg");if(pg)pg.style.setProperty("--pgh",$("#mn").offsetHeight+"px");try{anc()}catch(_){}}
 addEventListener("load",fixPg);addEventListener("resize",fixPg);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixPg);
-if("ResizeObserver"in window)new ResizeObserver(()=>{if(!document.querySelector("details[open]"))fixPg()}).observe($("#mn"));
+if("ResizeObserver"in window){const ro=new ResizeObserver(()=>fixPg()),seen=new WeakSet();ro.observe($("#mn"));const obs=()=>{for(const c of $("#mn").children)if(!seen.has(c)){seen.add(c);ro.observe(c)}};obs();new MutationObserver(obs).observe($("#mn"),{childList:true})}
 window.render=render;
 </script>
-<script src="fx.js?v=3"></script>
+<script src="fx.js?v=4"></script>
 <script src="fx2.js?v=3"></script>
 </body>
 </html>

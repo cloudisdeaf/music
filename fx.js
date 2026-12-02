@@ -57,13 +57,18 @@ function headings(){
 }
 function counts(){
  if(RM||!("IntersectionObserver"in window))return;
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);count(e.target)}),{threshold:.6});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);count(e.target)}),{threshold:.35});
  qa("#ll .price").forEach(p=>io.observe(p));
 }
 function count(p){
+ // El precio baja desde uno «de tienda» (unas tres veces más) hasta el real, frenando al final, y aterriza con un golpe.
  const m=/^(\D*)(\d+(?:[.,]\d+)?)(\D*)$/.exec(p.textContent);if(!m)return;
- const to=parseFloat(m[2].replace(",",".")),dec=(m[2].split(/[.,]/)[1]||"").length,t0=performance.now();
- (function st(t){const k=Math.min(1,(t-t0)/800),e=1-Math.pow(1-k,3);p.textContent=m[1]+(to*e).toFixed(dec)+m[3];if(k<1)requestAnimationFrame(st);else p.textContent=m[0]})(t0);
+ const to=parseFloat(m[2].replace(",",".")),dec=(m[2].split(/[.,]/)[1]||"").length;if(!(to>0))return;
+ const from=Math.max(to+10,Math.round(to*3/5)*5),T=1300,t0=performance.now(),sep=m[2].includes(",")?",":".";
+ p.classList.remove("fx-land");p.classList.add("fx-drop");
+ (function st(t){const k=Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3),v=from-(from-to)*e,done=k>=1||(+v.toFixed(dec)<=to);
+  if(!done){p.textContent=m[1]+(dec?v.toFixed(dec).replace(".",sep):Math.round(v))+m[3];requestAnimationFrame(st)}
+  else{p.textContent=m[0];p.classList.remove("fx-drop");void p.offsetWidth;p.classList.add("fx-land")}})(t0);
 }
 function best(){const w=BEST[LG]||BEST.en;qa("#ll .lic.best").forEach(e=>e.setAttribute("data-fxbest",w))}
 function wins(){
