@@ -342,7 +342,7 @@ function openBuy(i){const b=D.beats[i];LB=b.id||b.title;trk("buy",LB);
  $("#pmo").innerHTML=`<label class="opt"><input type="radio" name="pay" value="pp" checked><span><b>PayPal <i class="pmb">${esc(tr("Best price"))}</i></b><small id="pmn"></small></span><em id="pmp"></em></label>`
   +`<label class="opt"><input type="radio" name="pay" value="bs"><span><b>BeatStars</b><small>${esc(tr("Instant download on BeatStars. It costs a bit more because of the platform fees."))}</small></span><em id="pmq"></em></label>`;
  const upd=()=>{const k=+($("input[name=lic]:checked")||{value:0}).value,l=D.licenses[k],pp=$("#pp"),pb=$("#pb"),u=ppu(),auto=!!(API()&&b.id&&l.lid),bp=+l.bs>0?+l.bs:0;
-  $("#pmn").textContent=tr(auto?"Pay me directly. Your files and written license arrive right after payment.":"Pay me directly. I send your clean files and written license by email in less than 24 hours.");
+  $("#pmn").textContent=tr(auto&&b.inst?"Pay me directly. Your files and written license arrive right after payment.":"Pay me directly. I send your clean files and written license by email in less than 24 hours.");
   $("#pmp").textContent=S+l.price;$("#pmq").textContent=bp?S+bp:"";
   const bs=pv()==="bs";
   if(auto){pp.href="#";pp.dataset.bid=b.id;pp.dataset.lid=l.lid;pp.style.display=bs?"none":""}else{delete pp.dataset.bid;if(u){pp.href=`https://www.paypal.com/paypalme/${encodeURIComponent(u)}/${l.price}${D.currency||"EUR"}`;pp.style.display=bs?"none":""}else pp.style.display="none"}

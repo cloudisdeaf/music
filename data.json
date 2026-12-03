@@ -1679,7 +1679,7 @@
     "Boom bap"
   ],
   "shop": {
-    "api": ""
+    "api": "https://cid-tienda.velamanresa.workers.dev"
   },
   "i18n": {
     "es": {
