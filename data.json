@@ -55,6 +55,7 @@
   "beats": [
     {
       "id": "beat-54yukg",
+      "inst": true,
       "files": {},
       "genres": [
         "Boom bap",
@@ -76,6 +77,7 @@
     },
     {
       "id": "beat-lpwpk5",
+      "inst": true,
       "files": {},
       "genres": [
         "Trap",
@@ -95,6 +97,7 @@
     },
     {
       "id": "beat-0rvhh2",
+      "inst": true,
       "files": {},
       "genres": [
         "Melodic",
@@ -112,6 +115,7 @@
     },
     {
       "id": "beat-rr0hqn",
+      "inst": true,
       "files": {},
       "genres": [
         "Trap",
